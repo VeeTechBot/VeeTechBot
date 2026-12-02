@@ -4,409 +4,837 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vineet Sharma | Embedded Systems Engineer</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23c8951a'/%3E%3Cpath d='M15 17 L32 49 L49 17' fill='none' stroke='%2310140a' stroke-width='8' stroke-linejoin='miter'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2307080a'/%3E%3Crect x='3' y='3' width='58' height='58' fill='none' stroke='%23c8951a' stroke-width='3'/%3E%3Cpath d='M17 19 L32 47 L47 19' fill='none' stroke='%23c8951a' stroke-width='7' stroke-linejoin='miter'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;600;700&family=IBM+Plex+Mono:wght@300;400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0f1209;--moss:#1b2610;--amber:#c8951a;--amber-hi:#e8aa20;--dark:#10140a;--bone:#ebe8d6;--mute:#a1a08c;--line:rgba(235,232,214,.16);--f:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;color-scheme:dark}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--bone);font:400 17px/1.55 var(--f);overflow-x:hidden}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--dark);outline-offset:3px}
-.feed :focus-visible,.detail :focus-visible,.top :focus-visible{outline-color:var(--amber-hi)}
-h1,h2,h3{font-weight:800;line-height:.92;letter-spacing:-.03em}
+  :root {
+    --black:        #07080a;
+    --olive:        #1e2a0e;
+    --green:        #2a3d14;
+    --amber:        #c8951a;
+    --amber-bright: #e8aa20;
+    --amber-dim:    #8a6510;
+    --white:        #e8e8dc;
+    --off-white:    #b8b8a8;
+    --dim:          #6a6a5a;
+    --border:       rgba(200,149,26,0.2);
+    --border-bright:rgba(200,149,26,0.5);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Lato', sans-serif;
+    overflow-x: hidden;
+  }
+  body::before {
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(200,149,26,0.04) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(200,149,26,0.04) 1px,transparent 1px);
+    background-size:40px 40px;
+    pointer-events:none; z-index:0;
+  }
+  a { color:inherit; }
 
-/* home: amber sidebar + image feed */
-.split{display:grid;grid-template-columns:minmax(340px,31vw) 1fr;min-height:100vh}
-.side{background:var(--amber);color:var(--dark);position:sticky;top:0;height:100vh;overflow-y:auto;padding:34px 34px 28px;display:flex;flex-direction:column;gap:22px}
-.side h1{font-size:clamp(56px,6.2vw,104px);letter-spacing:-.045em;line-height:.84;margin-left:-.03em}
-.role{font-weight:600;font-size:19px;line-height:1.2}
-.side figure{aspect-ratio:16/10;background:var(--dark);overflow:hidden}
-.side figure img{width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block;filter:grayscale(1) contrast(1.1);mix-blend-mode:luminosity;opacity:.95;transition:filter .4s}
-.side figure:hover img{filter:none;mix-blend-mode:normal}
-.intro{font-size:16px;line-height:1.5}
-.skills{font-size:14px;line-height:1.55;padding-top:16px;border-top:2px solid var(--dark)}
-.side nav{margin-top:auto;display:grid;gap:2px;font-weight:700;font-size:18px}
-.side nav a{display:flex;justify-content:space-between;text-decoration:none;padding:9px 0;border-top:1px solid rgba(16,20,10,.35);transition:padding .2s}
-.side nav a:hover{padding-left:10px;background:var(--dark);color:var(--amber);padding-right:10px}
-.side nav a span{font-weight:400;font-size:14px}
+  /* ── NAV ── */
+  nav {
+    position:fixed; top:0; left:0; right:0; z-index:1000;
+    background:rgba(7,8,10,0.93); backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+    padding:0 48px; height:64px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .nav-logo {
+    font-family:'Oswald',sans-serif; font-size:18px; font-weight:700;
+    letter-spacing:.15em; color:var(--amber); text-transform:uppercase; text-decoration:none;
+  }
+  .nav-logo span { color:var(--white); }
+  .nav-links { display:flex; gap:36px; list-style:none; align-items:center; }
+  .nav-links a {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--off-white); text-decoration:none;
+    transition:color .2s; position:relative; padding-bottom:3px;
+  }
+  .nav-links a::after {
+    content:''; position:absolute; bottom:0; left:0;
+    width:0; height:1px; background:var(--amber); transition:width .2s;
+  }
+  .nav-links a:hover { color:var(--amber); }
+  .nav-links a:hover::after { width:100%; }
+  .nav-links a.nav-cv {
+    border:1px solid var(--amber); color:var(--amber); padding:7px 16px;
+  }
+  .nav-links a.nav-cv::after { display:none; }
+  .nav-links a.nav-cv:hover { background:rgba(200,149,26,.12); }
 
-.feed{display:flex;flex-direction:column;gap:6px}
-.tile{position:relative;display:block;height:min(82vh,760px);min-height:420px;overflow:hidden;background:var(--moss);text-decoration:none}
-.tile img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s;filter:saturate(.8)}
-.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(15,18,9,.92));pointer-events:none}
-.tile:hover img{transform:scale(1.045);filter:none}
-.tile .info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:34px 40px;display:grid;gap:10px}
-.tile h2{font-size:clamp(46px,6.4vw,104px)}
-.tile .l{display:flex;justify-content:space-between;gap:20px;align-items:baseline;flex-wrap:wrap;font-size:16px;color:var(--bone)}
-.tile .l b{color:var(--amber-hi);font-weight:700}
-.tile::before{content:'';position:absolute;left:0;bottom:0;height:6px;width:0;background:var(--amber);z-index:3;transition:width .5s cubic-bezier(.2,.7,.2,1)}
-.tile:hover::before{width:100%}
-.creds{padding:70px 40px 90px}
-.creds h2{font-size:clamp(40px,5vw,72px);margin-bottom:26px}
-.doc{display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-top:1px solid var(--line);text-decoration:none;transition:color .15s,padding .2s}
-.doc:last-child{border-bottom:1px solid var(--line)}
-.doc:hover{color:var(--amber-hi);padding-left:10px}
-.doc span{color:var(--mute);font-size:15px}
-footer{padding:26px 40px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+  /* ── SHARED ── */
+  .view { position:relative; z-index:1; }
+  .container { max-width:1200px; margin:0 auto; padding:0 48px; }
+  .section-header { margin-bottom:40px; }
+  .section-eyebrow {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.3em;
+    color:var(--amber); text-transform:uppercase;
+    display:flex; align-items:center; gap:12px; margin-bottom:14px;
+  }
+  .section-eyebrow::before { content:''; width:32px; height:1px; background:var(--amber); }
+  .section-title {
+    font-family:'Oswald',sans-serif; font-size:clamp(36px,4vw,52px);
+    font-weight:700; text-transform:uppercase; letter-spacing:.02em; line-height:1;
+  }
+  .section-title .hl { color:var(--amber); }
+  .section-divider { width:60px; height:2px; background:var(--amber); margin-top:18px; }
+  .section-sub-title {
+    font-family:'Oswald',sans-serif; font-size:17px; font-weight:600;
+    text-transform:uppercase; letter-spacing:.1em; color:var(--amber);
+    margin-bottom:16px; display:flex; align-items:center; gap:10px;
+  }
+  .section-sub-title::before { content:''; width:20px; height:1px; background:var(--amber); }
 
-/* detail pages */
-.top{display:none;position:fixed;top:0;left:0;right:0;z-index:50;height:58px;align-items:center;justify-content:space-between;padding:0 40px;background:var(--amber);color:var(--dark);font-weight:700}
-.top a{text-decoration:none}
-.top .m{font-size:21px;letter-spacing:-.03em;font-weight:800}
-body.in-detail .top{display:flex}
-body.in-detail #home-view,body.in-detail footer{display:none}
-.wrap{max-width:1240px;margin:0 auto;padding:0 40px}
-.detail{display:none;padding:110px 0 70px}
-.detail.active{display:block;animation:fade .35s ease both}
-@keyframes fade{from{opacity:0}}
-.d-cat{color:var(--amber);font-weight:600;font-size:16px;margin-bottom:12px}
-.d-title{font-size:clamp(54px,10vw,152px);letter-spacing:-.045em;line-height:.84}
-.d-sub{font-weight:600;font-size:clamp(20px,2.4vw,30px);color:var(--mute);margin:16px 0 26px;letter-spacing:-.01em}
-.d-sum{max-width:62ch;font-size:18px}
-.badge{margin-top:24px;padding:12px 16px;background:var(--amber);color:var(--dark);font-weight:700;display:inline-block;max-width:60ch}
-.detail-head{margin-bottom:44px}
-.gallery{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:clamp(190px,23vw,310px);gap:8px;margin-bottom:56px}
-.gallery figure{grid-column:span 2;display:flex;flex-direction:column;min-height:0}
-.gallery .big{grid-column:span 4}.gallery .half{grid-column:span 3}.gallery .full{grid-column:1/-1}
-.gallery .m{flex:1;min-height:0;background:var(--moss);overflow:hidden}
-.gallery .m img,.gallery .m video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
-.gallery .m img{cursor:zoom-in;transition:transform .5s}.gallery .m img:hover{transform:scale(1.04)}
-figcaption{font-size:13px;color:var(--mute);padding-top:7px}
-.viewer{margin-bottom:56px}
-.viewer h3,.sims h3,.cols h3{font-size:30px;margin-bottom:16px}
-.viewer-box{height:560px;background:var(--moss);border:1px solid var(--line)}
-.viewer-box iframe{width:100%;height:100%;border:0;display:block;background:#111}
-.viewer-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--mute);font-size:14px}
-.viewer-bar a{color:var(--amber);text-underline-offset:4px}
-.sims{margin-bottom:56px}
-.sim{border-top:1px solid var(--line)}.sim:last-of-type{border-bottom:1px solid var(--line)}
-.sim summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:20px 0;font-weight:800;font-size:clamp(22px,3vw,32px);letter-spacing:-.02em;transition:color .15s}
-.sim summary::-webkit-details-marker{display:none}
-.sim summary small{font-weight:400;font-size:14px;color:var(--mute);margin-left:14px;letter-spacing:0}
-.sim summary::after{content:'+';font-weight:400;font-size:28px;line-height:1;color:var(--amber)}
-.sim[open] summary::after{content:'\2212'}
-.sim summary:hover{color:var(--amber-hi)}
-.sim-body{padding:0 0 26px}
-.sim-body img{width:100%;display:block;border:1px solid var(--line);background:#000;cursor:zoom-in}
-.sim-body p{margin-top:12px;color:var(--mute);font-size:15px;max-width:70ch}
-.cols{display:grid;grid-template-columns:3fr 2fr;gap:64px;margin-bottom:48px}
-.cols ul{list-style:none;display:grid;gap:14px}
-.cols li{padding-left:22px;position:relative;color:var(--mute)}
-.cols li::before{content:'';position:absolute;left:0;top:.75em;width:12px;height:3px;background:var(--amber)}
-.cols li strong{color:var(--bone);font-weight:600}
-.stack{color:var(--mute);line-height:1.9}
-.docs{margin-bottom:50px}
-.btn{display:inline-block;font:700 15px/1 var(--f);padding:15px 24px;border:1px solid var(--line);color:var(--bone);text-decoration:none;transition:all .15s}
-.btn:hover{border-color:var(--amber);color:var(--amber)}
-.next{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px;font-weight:800;font-size:24px;letter-spacing:-.02em}
-.next a{text-decoration:none;color:var(--mute);transition:color .15s}.next a:hover{color:var(--amber-hi)}
-.lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:99;align-items:center;justify-content:center;cursor:zoom-out}
-.lightbox.active{display:flex}
-.lightbox img{max-width:92vw;max-height:90vh;object-fit:contain}
-.lightbox button{position:absolute;top:18px;right:26px;background:none;border:0;color:var(--amber);font-size:30px;cursor:pointer}
+  .btn-primary {
+    font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.2em;
+    text-transform:uppercase; padding:14px 32px; background:var(--amber);
+    color:var(--black); border:none; cursor:pointer; text-decoration:none;
+    display:inline-block; transition:all .2s; font-weight:600;
+    clip-path:polygon(8px 0%,100% 0%,calc(100% - 8px) 100%,0% 100%);
+  }
+  .btn-primary:hover { background:var(--amber-bright); transform:translateY(-2px); }
+  .btn-outline {
+    font-family:'Oswald',sans-serif; font-size:13px; letter-spacing:.2em;
+    text-transform:uppercase; padding:13px 32px; background:transparent;
+    color:var(--amber); border:1px solid var(--amber); cursor:pointer;
+    text-decoration:none; display:inline-block; transition:all .2s; font-weight:600;
+  }
+  .btn-outline:hover { background:rgba(200,149,26,.1); transform:translateY(-2px); }
 
-@media (max-width:900px){
-  .split{grid-template-columns:1fr}
-  .side{position:static;height:auto;padding:26px 22px}
-  .side h1{font-size:clamp(64px,19vw,110px)}
-  .side nav{margin-top:6px}
-  .tile{height:62vw;min-height:300px}.tile .info{padding:22px}
-  .creds{padding:50px 22px 60px}footer{padding:22px}
-  .top,.wrap{padding-left:20px;padding-right:20px}.top{padding:0 20px}
-  .cols{grid-template-columns:1fr;gap:36px}
-  .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
-  .gallery figure,.gallery .big,.gallery .half{grid-column:span 1}.gallery .full{grid-column:1/-1}
-  .gallery .m{aspect-ratio:4/3;flex:none}
-  .viewer-box{height:420px}.sim summary small{display:none}
-}
-@media (max-width:560px){.gallery{grid-template-columns:1fr}.gallery figure,.gallery .full{grid-column:1}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+  /* ── HOME / HERO ── */
+  #hero {
+    min-height:100vh; padding:110px 0 60px; display:flex; align-items:center;
+    background:
+      radial-gradient(ellipse at 20% 50%,rgba(42,61,20,.4) 0%,transparent 60%),
+      radial-gradient(ellipse at 80% 20%,rgba(200,149,26,.08) 0%,transparent 50%);
+  }
+  .hero-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; width:100%; }
+  .hero-tag {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.3em;
+    color:var(--amber); text-transform:uppercase; margin-bottom:20px;
+    display:flex; align-items:center; gap:12px;
+  }
+  .hero-tag::before { content:''; width:32px; height:1px; background:var(--amber); }
+  .hero-name {
+    font-family:'Oswald',sans-serif; font-size:clamp(52px,6vw,80px);
+    font-weight:700; line-height:.95; text-transform:uppercase; letter-spacing:.02em; margin-bottom:8px;
+  }
+  .hero-name .highlight { color:var(--amber); }
+  .hero-title {
+    font-family:'Oswald',sans-serif; font-size:20px; font-weight:300;
+    letter-spacing:.25em; text-transform:uppercase; color:var(--off-white);
+    margin-bottom:28px; padding-left:4px;
+  }
+  .hero-bio {
+    font-size:15px; line-height:1.8; color:var(--off-white); margin-bottom:40px;
+    max-width:520px; border-left:2px solid var(--amber-dim); padding-left:20px;
+  }
+  .hero-btns { display:flex; gap:16px; flex-wrap:wrap; }
+  .hero-visual { position:relative; background:var(--olive); border:1px solid var(--border); overflow:hidden; }
+  .hero-visual img { width:100%; height:520px; object-fit:cover; object-position:center top; opacity:.95; display:block; }
+  .hero-visual::before {
+    content:''; position:absolute; inset:0;
+    background:linear-gradient(135deg,rgba(200,149,26,.12) 0%,transparent 50%,rgba(42,61,20,.25) 100%);
+    z-index:1; pointer-events:none;
+  }
+  .corner-mark { position:absolute; width:20px; height:20px; z-index:3; }
+  .corner-mark.tl { top:0; left:0; border-top:2px solid var(--amber); border-left:2px solid var(--amber); }
+  .corner-mark.tr { top:0; right:0; border-top:2px solid var(--amber); border-right:2px solid var(--amber); }
+  .corner-mark.bl { bottom:0; left:0; border-bottom:2px solid var(--amber); border-left:2px solid var(--amber); }
+  .corner-mark.br { bottom:0; right:0; border-bottom:2px solid var(--amber); border-right:2px solid var(--amber); }
+
+  .skills-strip { margin-top:56px; padding:28px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .skills-list { display:flex; flex-wrap:wrap; gap:12px; justify-content:center; }
+  .skill-tag {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em;
+    padding:7px 16px; border:1px solid var(--border-bright); color:var(--off-white);
+    text-transform:uppercase; background:rgba(42,61,20,.3); transition:all .2s; cursor:default;
+  }
+  .skill-tag:hover { border-color:var(--amber); color:var(--amber); background:rgba(200,149,26,.08); }
+
+  /* ── WORK GALLERY ── */
+  #work {
+    padding:90px 0 70px;
+    background:radial-gradient(ellipse at 10% 80%,rgba(42,61,20,.25) 0%,transparent 50%);
+  }
+  .work-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:28px; }
+  .tile {
+    position:relative; display:block; aspect-ratio:4/3; overflow:hidden;
+    background:var(--olive); border:1px solid var(--border);
+    text-decoration:none; transition:border-color .25s, transform .25s, box-shadow .25s;
+  }
+  .tile::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px; z-index:3;
+    background:linear-gradient(90deg,transparent,var(--amber),transparent);
+  }
+  .tile img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s; }
+  .tile::after {
+    content:''; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg,rgba(7,8,10,0) 35%,rgba(7,8,10,.92) 100%);
+  }
+  .tile:hover { border-color:var(--amber); transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,.45); }
+  .tile:hover img { transform:scale(1.06); }
+  .tile-info { position:absolute; left:0; right:0; bottom:0; padding:24px 28px; z-index:2; }
+  .tile-cat {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.25em;
+    color:var(--amber); text-transform:uppercase; margin-bottom:8px;
+  }
+  .tile-title {
+    font-family:'Oswald',sans-serif; font-size:28px; font-weight:700;
+    text-transform:uppercase; letter-spacing:.03em; line-height:1.1; color:var(--white);
+  }
+  .tile-line { font-size:13px; color:var(--off-white); margin-top:6px; }
+  .tile-arrow {
+    position:absolute; top:18px; right:18px; z-index:3;
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--amber); background:rgba(7,8,10,.75); padding:6px 12px;
+    border:1px solid var(--border-bright); opacity:0; transform:translateY(-4px); transition:all .25s;
+  }
+  .tile:hover .tile-arrow { opacity:1; transform:translateY(0); }
+
+  /* ── CREDENTIALS + CONTACT ── */
+  #credentials, #contact { padding:50px 0; }
+  .chip-row { display:flex; flex-wrap:wrap; gap:14px; }
+  .chip {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.15em; text-transform:uppercase;
+    padding:12px 20px; border:1px solid var(--border-bright); color:var(--off-white);
+    background:rgba(42,61,20,.3); text-decoration:none; transition:all .2s;
+  }
+  .chip:hover { border-color:var(--amber); color:var(--amber); background:rgba(200,149,26,.08); }
+  .chip b { color:var(--amber); font-weight:600; }
+  .chip.nocase { text-transform:none; letter-spacing:.05em; }
+
+  /* ── PROJECT DETAIL ── */
+  .detail { padding:110px 0 60px; }
+  .back-link {
+    display:inline-flex; align-items:center; gap:10px; margin-bottom:32px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.2em;
+    text-transform:uppercase; color:var(--amber); text-decoration:none; transition:gap .2s;
+  }
+  .back-link:hover { gap:16px; }
+  .detail-head { margin-bottom:36px; max-width:820px; }
+  .detail-cat {
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.25em;
+    color:var(--amber); text-transform:uppercase; margin-bottom:14px;
+  }
+  .detail-title {
+    font-family:'Oswald',sans-serif; font-size:clamp(36px,5vw,60px); font-weight:700;
+    text-transform:uppercase; letter-spacing:.02em; line-height:1;
+  }
+  .detail-sub {
+    font-family:'Oswald',sans-serif; font-size:18px; font-weight:300;
+    color:var(--amber); letter-spacing:.1em; text-transform:uppercase; margin:10px 0 20px;
+  }
+  .detail-summary { font-size:15px; line-height:1.75; color:var(--off-white); border-left:2px solid var(--amber-dim); padding-left:20px; }
+  .badge {
+    display:inline-block; margin-top:22px;
+    font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.1em;
+    color:var(--amber); background:rgba(200,149,26,.1); border:1px solid var(--amber-dim);
+    padding:10px 18px;
+  }
+
+  .gallery { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:8px; margin-bottom:48px; }
+  .g-cell { position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--olive); border:1px solid var(--border); }
+  .g-cell.wide { grid-column:span 2; aspect-ratio:auto; }
+  .g-cell img { width:100%; height:100%; object-fit:cover; display:block; cursor:zoom-in; transition:transform .4s; }
+  .g-cell img:hover { transform:scale(1.05); }
+  .g-cell video { width:100%; height:100%; object-fit:cover; display:block; background:#000; }
+  .g-label {
+    position:absolute; bottom:0; left:0; right:0; pointer-events:none;
+    font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.15em;
+    color:var(--amber); background:rgba(7,8,10,.82); padding:5px 10px; text-transform:uppercase;
+  }
+  .g-cell video + .g-label { bottom:auto; top:0; }
+
+  /* ── PCB 3D VIEWER ── */
+  .viewer { margin-bottom:48px; }
+  .viewer-box {
+    position:relative; height:560px; background:var(--olive);
+    border:1px solid var(--border-bright); overflow:hidden;
+  }
+  .viewer-box::before {
+    content:''; position:absolute; top:0; left:0; right:0; height:2px; z-index:3;
+    background:linear-gradient(90deg,transparent,var(--amber),transparent); pointer-events:none;
+  }
+  .viewer-box iframe { width:100%; height:100%; border:none; display:block; background:#111; }
+  .viewer-note {
+    font-family:'IBM Plex Mono',monospace; font-size:10px;
+    letter-spacing:.1em; color:var(--dim);
+  }
+  .viewer-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-top:12px; }
+  .viewer-bar .btn-outline { padding:9px 20px; font-size:12px; }
+
+  /* ── SIMULATIONS (dropdowns) ── */
+  .sims { margin-bottom:48px; }
+  .sim-item {
+    border:1px solid var(--border); background:rgba(30,42,14,.35);
+    margin-bottom:10px; transition:border-color .2s;
+  }
+  .sim-item[open] { border-color:var(--border-bright); }
+  .sim-item summary {
+    list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between;
+    padding:18px 24px; gap:16px;
+    font-family:'Oswald',sans-serif; font-size:18px; font-weight:600;
+    text-transform:uppercase; letter-spacing:.08em; color:var(--white);
+    transition:color .2s, background .2s;
+  }
+  .sim-item summary::-webkit-details-marker { display:none; }
+  .sim-item summary:hover { color:var(--amber); background:rgba(200,149,26,.05); }
+  .sim-item summary .sim-tag {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.15em;
+    color:var(--dim); font-weight:400; margin-left:12px;
+  }
+  .sim-item summary::after {
+    content:'+'; font-family:'IBM Plex Mono',monospace; font-size:22px; color:var(--amber);
+    flex-shrink:0; transition:transform .2s;
+  }
+  .sim-item[open] summary::after { content:'–'; }
+  .sim-body { padding:0 24px 24px; }
+  .sim-body img {
+    width:100%; display:block; border:1px solid var(--border); background:#000;
+    cursor:zoom-in;
+  }
+  .sim-caption { font-size:13px; line-height:1.6; color:var(--off-white); margin-top:12px; }
+
+  .detail-cols { display:grid; grid-template-columns:3fr 2fr; gap:56px; margin-bottom:44px; }
+  .role-list { list-style:none; display:flex; flex-direction:column; gap:12px; }
+  .role-list li { font-size:14px; line-height:1.6; color:var(--off-white); padding-left:20px; position:relative; }
+  .role-list li::before { content:'▸'; position:absolute; left:0; color:var(--amber); font-size:12px; }
+  .role-list strong { color:var(--white); }
+  .tags { display:flex; flex-wrap:wrap; gap:8px; }
+  .ptag {
+    font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.12em;
+    padding:6px 12px; border:1px solid var(--border-bright); color:var(--amber);
+    text-transform:uppercase; background:rgba(200,149,26,.05);
+  }
+  .detail-docs { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:56px; }
+  .next-bar {
+    border-top:1px solid var(--border); padding-top:28px;
+    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;
+  }
+  .next-bar a {
+    font-family:'Oswald',sans-serif; font-size:16px; letter-spacing:.15em; text-transform:uppercase;
+    color:var(--off-white); text-decoration:none; transition:color .2s;
+  }
+  .next-bar a:hover { color:var(--amber); }
+
+  /* ── LIGHTBOX ── */
+  .lightbox {
+    display:none; position:fixed; inset:0; background:rgba(0,0,0,.93);
+    z-index:9999; align-items:center; justify-content:center; cursor:zoom-out;
+  }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:90vw; max-height:88vh; object-fit:contain; border:1px solid var(--border-bright); }
+  .lightbox-close { position:absolute; top:20px; right:28px; font-family:'IBM Plex Mono',monospace; font-size:26px; color:var(--amber); cursor:pointer; }
+
+  /* ── FOOTER ── */
+  footer { background:var(--olive); border-top:1px solid var(--border); padding:40px; text-align:center; position:relative; z-index:1; }
+  .footer-name { font-family:'Oswald',sans-serif; font-size:22px; font-weight:700; letter-spacing:.2em; color:var(--amber); text-transform:uppercase; margin-bottom:6px; }
+  .footer-sub { font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.3em; color:var(--dim); text-transform:uppercase; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+  .hero-left > * { animation:fadeUp .6s ease both; }
+  .hero-left > *:nth-child(1) { animation-delay:.1s; }
+  .hero-left > *:nth-child(2) { animation-delay:.2s; }
+  .hero-left > *:nth-child(3) { animation-delay:.3s; }
+  .hero-left > *:nth-child(4) { animation-delay:.4s; }
+  .hero-left > *:nth-child(5) { animation-delay:.5s; }
+  .hero-right { animation:fadeUp .8s ease .3s both; }
+  .detail.active { animation:fadeUp .5s ease both; }
+
+  /* ── VIEW SWITCHING ── */
+  .detail { display:none; }
+  .detail.active { display:block; }
+  body.in-detail #home-view { display:none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width:900px) {
+    nav { padding:0 20px; }
+    .nav-links { gap:16px; }
+    .nav-links li:nth-child(n+2):nth-child(-n+3) { display:none; }
+    .container { padding:0 20px; }
+    .hero-grid { grid-template-columns:1fr; gap:40px; }
+    .hero-visual img { height:420px; }
+    .work-grid { grid-template-columns:1fr; }
+    .detail-cols { grid-template-columns:1fr; gap:36px; }
+    .g-cell.wide { grid-column:auto; }
+    .gallery { grid-template-columns:1fr 1fr; }
+    .viewer-box { height:420px; }
+    .sim-item summary { font-size:16px; padding:16px 18px; }
+    .sim-item summary .sim-tag { display:none; }
+    .sim-body { padding:0 18px 18px; }
+  }
+  @media (max-width:560px) { .gallery { grid-template-columns:1fr; } }
 </style>
 </head>
 <body>
 
-<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button aria-label="Close">&times;</button><img id="lightbox-img" src="" alt=""></div>
-
-<div class="top"><a class="m" href="#top">Vineet Sharma</a><a href="#work">All projects</a></div>
-
-<div id="home-view" class="split">
-  <aside class="side" id="top">
-    <h1>Vineet Sharma</h1>
-    <p class="role">Electronics engineer. Robots, from the PCB up.</p>
-    <figure><img id="hero-img" src="media/ZPortFolioPIk.jpeg" alt="Vineet Sharma" onerror="heroFallback(this)"></figure>
-    <p class="intro">I’m an Electronics and Communication Engineering student working on FPGA logic, motor control and the boards that tie them together. Member of SRM Team Robocon, with UGV and e-Yantra robotics projects behind me.</p>
-    <p class="skills">FPGA and Verilog HDL, embedded C/C++, PCB design in Altium, BLDC and FOC motor control, Teensy, Arduino and ESP32, I2C, SPI and UART, RF telemetry, power electronics.</p>
-    <nav>
-      <a href="media/Vineet_Sharma_CV.pdf" target="_blank">Resume<span>PDF</span></a>
-      <a href="mailto:vineet.ece.study@gmail.com">Email<span>vineet.ece.study@gmail.com</span></a>
-      <a href="tel:+917358158086">Phone<span>+91 73581 58086</span></a>
-      <a href="https://www.linkedin.com/in/vineet1sharma/" target="_blank">LinkedIn</a>
-      <a href="https://github.com/VeeTechBot" target="_blank">GitHub</a>
-    </nav>
-  </aside>
-
-  <main class="feed" id="work">
-    <a class="tile" href="#ugv"><img src="media/ugv2.jpg" alt="UGV A/T">
-      <div class="info"><h2>UGV A/T</h2><div class="l"><span>Anti-tank mine laying robot for the Indian Army</span><b>Top 30 of 260+ entries</b></div></div></a>
-    <a class="tile" href="#eyrc"><img src="media/eyrc/bot-eyrc.jpeg" alt="MazeSolver Bot">
-      <div class="info"><h2>MazeSolver Bot</h2><div class="l"><span>Custom CPU in Verilog on a Cyclone IV FPGA, IIT Bombay</span><b>Top 50 nationally</b></div></div></a>
-    <a class="tile" href="#robocon"><img src="media/DD1.jpeg" alt="DD Robocon 2025 Basketball Bots">
-      <div class="info"><h2>DD Robocon 2025</h2><div class="l"><span>FOC-based BLDC control for the basketball robots</span><b>National finals, IIT Delhi</b></div></div></a>
-    <a class="tile" href="#pcb"><img src="media/PCB3.jpeg" alt="Actuator + Interface Board">
-      <div class="info"><h2>Actuator + Interface Board</h2><div class="l"><span>4-layer modular PCB, working on first bring-up</span><b>AIR 5, DD Robocon 2026</b></div></div></a>
-
-    <section class="creds" id="credentials">
-      <h2>Credentials</h2>
-      <a class="doc" href="media/LOA.pdf" target="_blank">Letter of Appreciation<span>19 Engineer Regiment</span></a>
-      <a class="doc" href="media/eyrc/eyrc_2026-MB_1737-2416-vineet-sharma.pdf" target="_blank">eYRC Certificate<span>IIT Bombay</span></a>
-      <a class="doc" href="media/DD%20Certificate.jpeg" target="_blank">DD Robocon 2025 Certificate<span>IIT Delhi</span></a>
-      <a class="doc" href="media/QuantitativeAptitude.pdf" target="_blank">Quantitative Aptitude<span>Udemy</span></a>
-    </section>
-  </main>
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img id="lightbox-img" src="" alt="">
 </div>
 
-<!-- UGV -->
-<div class="detail" id="p-ugv">
-  <div class="wrap">
-    
+<!-- NAV -->
+<nav>
+  <a href="#top" class="nav-logo">V.<span>Sharma</span></a>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="media/Vineet_Sharma_CV.pdf" target="_blank" class="nav-cv">Resume ↗</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════ HOME VIEW ═══════════════════════ -->
+<div id="home-view" class="view">
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="hero-tag">Embedded Systems · FPGA/HDL · Robotics</div>
+          <h1 class="hero-name">Vineet<br><span class="highlight">Sharma</span></h1>
+          <div class="hero-title">Electronics Engineer</div>
+          <p class="hero-bio">
+            I am an Electronics and Communication Engineering student passionate about robotics, PCB design, VLSI, and FPGA-based systems. As an active member of SRM Team Robocon, I have gained hands-on experience in robot design, embedded systems, and hardware development. I have also worked on Unmanned Ground Vehicles (UGVs) and e-Yantra robotics projects, exploring the integration of electronics, control systems, and intelligent automation. I aim to develop innovative hardware solutions by combining electronics, robotics, and digital design.
+          </p>
+          <div class="hero-btns">
+            <a href="#work" class="btn-primary">View Work</a>
+            <a href="media/Vineet_Sharma_CV.pdf" target="_blank" class="btn-outline">Resume ↗</a>
+          </div>
+        </div>
+        <div class="hero-right">
+          <div class="hero-visual">
+            <div class="corner-mark tl"></div><div class="corner-mark tr"></div>
+            <div class="corner-mark bl"></div><div class="corner-mark br"></div>
+            <!-- If you know the exact extension, replace the src below with it (e.g. media/ZPortFolioPIk.jpg) -->
+            <img id="hero-img" src="media/ZPortFolioPIk.jpeg" alt="Vineet Sharma" onerror="heroFallback(this)">
+          </div>
+        </div>
+      </div>
+      <div class="skills-strip">
+        <div class="skills-list">
+          <span class="skill-tag">FPGA / Verilog HDL</span>
+          <span class="skill-tag">Embedded C/C++</span>
+          <span class="skill-tag">PCB Design (Altium)</span>
+          <span class="skill-tag">BLDC / FOC Motor Control</span>
+          <span class="skill-tag">Teensy · Arduino · ESP32</span>
+          <span class="skill-tag">I2C / SPI / UART</span>
+          <span class="skill-tag">RF Telemetry</span>
+          <span class="skill-tag">Power Electronics</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK GALLERY -->
+  <section id="work">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Selected Work</div>
+        <h2 class="section-title">Project <span class="hl">Portfolio</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="work-grid">
+
+        <a class="tile" href="#ugv">
+          <img src="media/ugv2.jpg" alt="UGV A/T">
+          <div class="tile-arrow">View →</div>
+          <div class="tile-info">
+            <div class="tile-cat">Defence Robotics · Indian Army</div>
+            <div class="tile-title">UGV A/T</div>
+            <div class="tile-line">Anti-tank mine laying robot · Top 30 of 260+</div>
+          </div>
+        </a>
+
+        <a class="tile" href="#eyrc">
+          <img src="media/eyrc/bot-eyrc.jpeg" alt="MazeSolver Bot">
+          <div class="tile-arrow">View →</div>
+          <div class="tile-info">
+            <div class="tile-cat">FPGA Robotics · IIT Bombay</div>
+            <div class="tile-title">MazeSolver Bot</div>
+            <div class="tile-line">Custom CPU in Verilog on Cyclone IV · Top 50 nationally</div>
+          </div>
+        </a>
+
+        <a class="tile" href="#robocon">
+          <img src="media/DD1.jpeg" alt="DD Robocon 2025 Basketball Bots">
+          <div class="tile-arrow">View →</div>
+          <div class="tile-info">
+            <div class="tile-cat">Robotics Competition · IIT Delhi</div>
+            <div class="tile-title">DD Robocon 2025</div>
+            <div class="tile-line">FOC-based BLDC control for basketball robots</div>
+          </div>
+        </a>
+
+        <a class="tile" href="#pcb">
+          <img src="media/PCB3.jpeg" alt="Actuator + Interface Board">
+          <div class="tile-arrow">View →</div>
+          <div class="tile-info">
+            <div class="tile-cat">PCB Design · DD Robocon 2026</div>
+            <div class="tile-title">Actuator + Interface Board</div>
+            <div class="tile-line">4-layer modular board · first-try bring-up · AIR 5</div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div class="section-eyebrow">Proof</div>
+        <h2 class="section-title">Creden<span class="hl">tials</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="chip-row">
+        <a class="chip" href="media/LOA.pdf" target="_blank"><b>Letter of Appreciation</b> · 19 Engineer Regiment ↗</a>
+        <a class="chip" href="media/eyrc/eyrc_2026-MB_1737-2416-vineet-sharma.pdf" target="_blank"><b>eYRC Certificate</b> · IIT Bombay ↗</a>
+        <a class="chip" href="media/DD%20Certificate.jpeg" target="_blank"><b>DD Robocon 2025</b> · Certificate ↗</a>
+        <a class="chip" href="media/QuantitativeAptitude.pdf" target="_blank"><b>Quantitative Aptitude</b> · Udemy ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-title">Con<span class="hl">tact</span></h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="chip-row">
+        <a class="chip nocase" href="mailto:vineet.ece.study@gmail.com"><b>Email</b> · vineet.ece.study@gmail.com</a>
+        <a class="chip nocase" href="tel:+917358158086"><b>Phone</b> · +91 73581 58086</a>
+        <a class="chip" href="https://www.linkedin.com/in/vineet1sharma/" target="_blank"><b>LinkedIn</b> ↗</a>
+        <a class="chip" href="https://github.com/VeeTechBot" target="_blank"><b>GitHub</b> ↗</a>
+        <a class="chip" href="media/Vineet_Sharma_CV.pdf" target="_blank"><b>Resume</b> · PDF ↗</a>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ═══════════════════════ DETAIL: UGV ═══════════════════════ -->
+<div class="view detail" id="p-ugv">
+  <div class="container">
+    <a href="#work" class="back-link">← All Projects</a>
     <div class="detail-head">
-      <p class="d-cat">Defence robotics, Indian Army</p>
-      <h2 class="d-title">UGV A/T</h2>
-      <p class="d-sub">Anti-tank mine laying system</p>
-      <p class="d-sum">Semi-autonomous UGV built with the 19 Engineer Regiment for automated excavation and precision mine placement, keeping soldiers out of danger. Field-tested in sub-zero, high-altitude conditions.</p>
-      <p class="badge">Top 30 of 260+ entries at Northern Command Inno Yodha 2025–26</p>
+      <div class="detail-cat">// Defence Robotics · Indian Army</div>
+      <h2 class="detail-title">UGV A/T</h2>
+      <div class="detail-sub">Anti-Tank Mine Laying System</div>
+      <p class="detail-summary">Semi-autonomous UGV built with the 19 Engineer Regiment for automated excavation and precision mine placement, keeping soldiers out of danger. Field-tested in sub-zero, high-altitude conditions.</p>
+      <div class="badge">★ Top 30 of 260+ entries — Northern Command Inno Yodha 2025–26</div>
     </div>
 
     <div class="gallery">
-      <figure class="big"><div class="m"><img src="media/ugv1.jpg" alt="UGV side view" onclick="openLightbox(this.src)"></div><figcaption>Side view</figcaption></figure>
-      <figure><div class="m"><video src="media/360%20Deg%20Rotation.mp4" controls playsinline preload="metadata"></video></div><figcaption>360° rotation demo</figcaption></figure>
-      <figure><div class="m"><video src="media/Drive.mp4" controls playsinline preload="metadata"></video></div><figcaption>Drive test, field run</figcaption></figure>
-      <figure><div class="m"><img src="media/cad3d.jpg" alt="CAD 3D assembly" onclick="openLightbox(this.src)"></div><figcaption>CAD 3D assembly</figcaption></figure>
-      <figure><div class="m"><img src="media/ugv2.jpg" alt="UGV" onclick="openLightbox(this.src)"></div><figcaption>Field unit</figcaption></figure>
-      <figure class="full"><div class="m"><img src="media/team.jpg" alt="Team with 19 Engineer Regiment" onclick="openLightbox(this.src)"></div><figcaption>Team with the 19 Engineer Regiment</figcaption></figure>
+      <div class="g-cell"><img src="media/ugv1.jpg" alt="UGV side view" onclick="openLightbox(this.src)"><div class="g-label">UGV · Side View</div></div>
+      <div class="g-cell"><video src="media/360%20Deg%20Rotation.mp4" controls playsinline preload="metadata"></video><div class="g-label">360° Rotation Demo</div></div>
+      <div class="g-cell"><video src="media/Drive.mp4" controls playsinline preload="metadata"></video><div class="g-label">Drive Test — Field Run</div></div>
+      <div class="g-cell"><img src="media/cad3d.jpg" alt="CAD 3D assembly" onclick="openLightbox(this.src)"><div class="g-label">CAD · 3D Assembly</div></div>
+      <div class="g-cell"><img src="media/ugv2.jpg" alt="UGV" onclick="openLightbox(this.src)"><div class="g-label">UGV · Field Unit</div></div>
+      <div class="g-cell"><img src="media/team.jpg" alt="Team with 19 Engineer Regiment" onclick="openLightbox(this.src)"><div class="g-label">Team · 19 Engineer Regiment</div></div>
     </div>
 
-    <div class="cols">
+    <div class="detail-cols">
       <div>
-        <h3>My role: embedded systems lead</h3>
-        <ul>
-          <li>Designed the <strong>control architecture</strong> around a Teensy 4.1 and a custom interface board</li>
+        <div class="section-sub-title">// My Role — Embedded Systems Lead</div>
+        <ul class="role-list">
+          <li>Designed the <strong>control architecture</strong> around Teensy 4.1 and a custom interface board</li>
           <li>Built the <strong>4-wheel BLDC hub-motor drive</strong> with per-wheel ESC control</li>
           <li>Integrated <strong>433 MHz telemetry</strong> (300–500 m) and <strong>5.8 GHz FPV video</strong></li>
-          <li>Designed and fabricated <strong>interface and power PCBs in-house</strong></li>
+          <li>Designed and fabricated <strong>interface/power PCBs in-house</strong></li>
           <li>Managed the <strong>13S LiFePO4 power system</strong> and led field testing at the army unit</li>
         </ul>
       </div>
       <div>
-        <h3>Stack</h3>
-        <p class="stack">Teensy 4.1, BLDC hub motors, 433 MHz telemetry, 5.8 GHz FPV, Nema 34 with TB6600, 13S LiFePO4, custom PCB</p>
+        <div class="section-sub-title">// Stack</div>
+        <div class="tags">
+          <span class="ptag">Teensy 4.1</span><span class="ptag">BLDC Hub Motors</span><span class="ptag">433 MHz Telemetry</span>
+          <span class="ptag">5.8 GHz FPV</span><span class="ptag">Nema 34 + TB6600</span><span class="ptag">13S LiFePO4</span>
+          <span class="ptag">Custom PCB</span>
+        </div>
       </div>
     </div>
 
-    <div class="docs"><a class="btn ghost" href="media/LOA.pdf" target="_blank">Letter of Appreciation</a></div>
-    <div class="next"><a href="#work">All projects</a><a href="#eyrc">Next: MazeSolver Bot</a></div>
+    <div class="detail-docs">
+      <a class="btn-outline" href="media/LOA.pdf" target="_blank">Letter of Appreciation ↗</a>
+    </div>
+
+    <div class="next-bar"><a href="#work">← All Projects</a><a href="#eyrc">Next: MazeSolver Bot →</a></div>
   </div>
 </div>
 
-<!-- eYRC -->
-<div class="detail" id="p-eyrc">
-  <div class="wrap">
-    
+<!-- ═══════════════════════ DETAIL: eYRC ═══════════════════════ -->
+<div class="view detail" id="p-eyrc">
+  <div class="container">
+    <a href="#work" class="back-link">← All Projects</a>
     <div class="detail-head">
-      <p class="d-cat">FPGA robotics, IIT Bombay</p>
-      <h2 class="d-title">MazeSolver Bot</h2>
-      <p class="d-sub">e-Yantra Robotics Competition 2025–26</p>
-      <p class="d-sum">FPGA-powered autonomous robot on a De0-Nano (Cyclone IV) that navigates dynamic mazes in real time while sensing temperature, humidity and soil moisture, all in parallel hardware logic.</p>
-      <p class="badge">Top 50 nationally in eYRC 2025–26, with a Level 3 certificate from IIT Bombay</p>
+      <div class="detail-cat">// FPGA Robotics · IIT Bombay</div>
+      <h2 class="detail-title">MazeSolver Bot</h2>
+      <div class="detail-sub">e-Yantra Robotics Competition 2025–26</div>
+      <p class="detail-summary">FPGA-powered autonomous robot on a De0-Nano (Cyclone IV) that navigates dynamic mazes in real time while sensing temperature, humidity and soil moisture — all in parallel hardware logic.</p>
+      <div class="badge">★ Top 50 nationally — eYRC 2025–26 · Level 3 Certificate, IIT Bombay</div>
     </div>
 
     <div class="gallery">
-      <figure class="big"><div class="m"><img src="media/eyrc/bot-eyrc.jpeg" alt="MazeSolver Bot in arena" onclick="openLightbox(this.src)"></div><figcaption>Bot in the eYRC arena</figcaption></figure>
-      <figure><div class="m"><img src="media/eyrc/robotickit-eyrc.jpeg" alt="Sensor assembly" onclick="openLightbox(this.src)"></div><figcaption>Sensor and electronics assembly</figcaption></figure>
-      <figure><div class="m"><img src="media/eyrc/simulation.jpeg" alt="ModelSim DHT11 simulation" onclick="openLightbox(this.src)"></div><figcaption>ModelSim, DHT11 simulation</figcaption></figure>
-      <figure><div class="m"><img src="media/eyrc/eyantra_frontv.jpeg" alt="e-Yantra kit" onclick="openLightbox(this.src)"></div><figcaption>e-Yantra kit with De0-Nano</figcaption></figure>
-      <figure><div class="m"><img src="media/eyrc/team-eyrc.jpeg" alt="Team eYRC" onclick="openLightbox(this.src)"></div><figcaption>Team, eYRC 25–26</figcaption></figure>
+      <div class="g-cell"><img src="media/eyrc/bot-eyrc.jpeg" alt="MazeSolver Bot in arena" onclick="openLightbox(this.src)"><div class="g-label">Bot · eYRC Arena</div></div>
+      <div class="g-cell"><img src="media/eyrc/robotickit-eyrc.jpeg" alt="Sensor assembly" onclick="openLightbox(this.src)"><div class="g-label">Sensor &amp; Electronics Assembly</div></div>
+      <div class="g-cell"><img src="media/eyrc/simulation.jpeg" alt="ModelSim DHT11 simulation" onclick="openLightbox(this.src)"><div class="g-label">ModelSim · DHT11 Simulation</div></div>
+      <div class="g-cell"><img src="media/eyrc/eyantra_frontv.jpeg" alt="e-Yantra kit" onclick="openLightbox(this.src)"><div class="g-label">e-Yantra Kit · De0-Nano</div></div>
+      <div class="g-cell"><img src="media/eyrc/team-eyrc.jpeg" alt="Team eYRC" onclick="openLightbox(this.src)"><div class="g-label">Team · eYRC 25–26</div></div>
     </div>
 
-    <div class="cols">
+    <div class="detail-cols">
       <div>
-        <h3>My role: FPGA systems and firmware</h3>
-        <ul>
+        <div class="section-sub-title">// My Role — FPGA Systems &amp; Firmware</div>
+        <ul class="role-list">
           <li>Designed a <strong>custom CPU core in Verilog</strong> on Cyclone IV fabric</li>
           <li>Wrote <strong>DHT11, HC-SR04 and UART drivers in Verilog</strong>, verified in ModelSim</li>
-          <li>Built a <strong>parallel architecture</strong> where sensing, motor FSM, maze logic and UART run concurrently as hardware</li>
+          <li>Built a <strong>parallel architecture</strong> — sensing, motor FSM, maze logic and UART run concurrently as hardware</li>
           <li>Developed a <strong>real-time maze-solving FSM</strong> that adapts to reconfigured arenas</li>
         </ul>
       </div>
       <div>
-        <h3>Stack</h3>
-        <p class="stack">Verilog HDL, De0-Nano (Cyclone IV), ModelSim, custom CPU, FSM design, UART, DHT11, HC-SR04</p>
+        <div class="section-sub-title">// Stack</div>
+        <div class="tags">
+          <span class="ptag">Verilog HDL</span><span class="ptag">De0-Nano · Cyclone IV</span><span class="ptag">ModelSim</span>
+          <span class="ptag">Custom CPU</span><span class="ptag">FSM Design</span><span class="ptag">UART</span>
+          <span class="ptag">DHT11 · HC-SR04</span>
+        </div>
       </div>
     </div>
 
+    <!-- SIMULATIONS -->
     <div class="sims">
-      <h3>ModelSim simulations</h3>
-      <details class="sim">
-        <summary><span>PWM generator<small>Clock dividers, duty cycle</small></span></summary>
+      <div class="section-sub-title">// Simulations — ModelSim</div>
+
+      <details class="sim-item">
+        <summary><span>PWM Generator<span class="sim-tag">// Clock dividers · Duty cycle</span></span></summary>
         <div class="sim-body">
-          <img src="media/pwm_generator.png" alt="ModelSim waveform, PWM generator testbench" onclick="openLightbox(this.src)">
-          <p>Testbench waveform: 50 MHz input clock divided down to 3125 kHz and 195 kHz, with the duty-cycle counter stepping 0000 to 1111 and the generated PWM compared against the expected output.</p>
+          <img src="media/pwm_generator.png" alt="ModelSim waveform — PWM generator testbench" onclick="openLightbox(this.src)">
+          <p class="sim-caption">Testbench waveform: 50 MHz input clock divided down to 3125 kHz and 195 kHz, with the duty-cycle counter stepping 0000 → 1111 and the generated PWM compared against the expected output.</p>
         </div>
       </details>
-      <details class="sim">
-        <summary><span>Ultrasonic sensor<small>HC-SR04, trigger and echo</small></span></summary>
+
+      <details class="sim-item">
+        <summary><span>Ultrasonic Sensor<span class="sim-tag">// HC-SR04 · Trigger &amp; echo</span></span></summary>
         <div class="sim-body">
-          <img src="media/ultrasonic_sensor.png" alt="ModelSim waveform, HC-SR04 ultrasonic driver testbench" onclick="openLightbox(this.src)">
-          <p>Testbench waveform: trigger and echo timing for the HC-SR04 driver, with the measured distance output compared against the expected distance for each echo pulse.</p>
+          <img src="media/ultrasonic_sensor.png" alt="ModelSim waveform — HC-SR04 ultrasonic driver testbench" onclick="openLightbox(this.src)">
+          <p class="sim-caption">Testbench waveform: trigger and echo timing for the HC-SR04 driver, with the measured distance output compared against the expected distance for each echo pulse.</p>
         </div>
       </details>
-      <details class="sim">
-        <summary><span>DHT11 sensor<small>1-wire protocol, data decode</small></span></summary>
+
+      <details class="sim-item">
+        <summary><span>DHT11 Sensor<span class="sim-tag">// 1-wire protocol · Data decode</span></span></summary>
         <div class="sim-body">
-          <img src="media/dht11sensor.png" alt="ModelSim waveform, DHT11 driver testbench" onclick="openLightbox(this.src)">
-          <p>Testbench waveform: DHT11 single-wire frames decoded into temperature, humidity and checksum registers, compared against the expected values with a data-valid flag.</p>
+          <img src="media/dht11sensor.png" alt="ModelSim waveform — DHT11 driver testbench" onclick="openLightbox(this.src)">
+          <p class="sim-caption">Testbench waveform: DHT11 single-wire frames decoded into temperature, humidity and checksum registers, compared against the expected values with a data-valid flag.</p>
         </div>
       </details>
     </div>
 
-    <div class="docs"><a class="btn ghost" href="media/eyrc/eyrc_2026-MB_1737-2416-vineet-sharma.pdf" target="_blank">eYRC Certificate</a></div>
-    <div class="next"><a href="#ugv">Previous: UGV A/T</a><a href="#robocon">Next: DD Robocon 2025</a></div>
+    <div class="detail-docs">
+      <a class="btn-outline" href="media/eyrc/eyrc_2026-MB_1737-2416-vineet-sharma.pdf" target="_blank">eYRC Certificate ↗</a>
+    </div>
+
+    <div class="next-bar"><a href="#ugv">← Previous: UGV A/T</a><a href="#robocon">Next: DD Robocon 2025 →</a></div>
   </div>
 </div>
 
-<!-- Robocon 2025 -->
-<div class="detail" id="p-robocon">
-  <div class="wrap">
-    
+<!-- ═══════════════════════ DETAIL: ROBOCON 2025 ═══════════════════════ -->
+<div class="view detail" id="p-robocon">
+  <div class="container">
+    <a href="#work" class="back-link">← All Projects</a>
     <div class="detail-head">
-      <p class="d-cat">Robotics competition, IIT Delhi</p>
-      <h2 class="d-title">DD Robocon 2025</h2>
-      <p class="d-sub">Basketball bots, national robotics championship</p>
-      <p class="d-sum">Two-robot basketball system for DD Robocon 2025 (ABU Robocon format). I worked on the electronics side: custom PCB and FOC-based BLDC motor control.</p>
-      <p class="badge">National finals at IIT Delhi, 40 student teams, 12–13 July 2025</p>
+      <div class="detail-cat">// Robotics Competition · IIT Delhi</div>
+      <h2 class="detail-title">DD Robocon 2025</h2>
+      <div class="detail-sub">Basketball Bots · National Robotics Championship</div>
+      <p class="detail-summary">Two-robot basketball system for DD Robocon 2025 (ABU Robocon format). I worked on the electronics side — custom PCB and FOC-based BLDC motor control.</p>
+      <div class="badge">★ National finals · IIT Delhi · 40 student teams · 12–13 July 2025</div>
     </div>
 
     <div class="gallery">
-      <figure class="full"><div class="m"><video src="media/DDVideo.mp4" controls playsinline preload="metadata"></video></div><figcaption>Robot demonstration</figcaption></figure>
-      <figure><div class="m"><img src="media/DD2.jpeg" alt="Basketball bot" onclick="openLightbox(this.src)"></div><figcaption>Basketball bot</figcaption></figure>
-      <figure><div class="m"><img src="media/DD3.jpeg" alt="Robot at IIT Delhi" onclick="openLightbox(this.src)"></div><figcaption>Robot at IIT Delhi</figcaption></figure>
-      <figure><div class="m"><img src="media/DD5.jpeg" alt="Custom PCB" onclick="openLightbox(this.src)"></div><figcaption>Custom electronics and PCB</figcaption></figure>
-      <figure class="half"><div class="m"><img src="media/DD4.jpeg" alt="Team" onclick="openLightbox(this.src)"></div><figcaption>Team</figcaption></figure>
-      <figure class="half"><div class="m"><img src="media/DD%20Certificate.jpeg" alt="Certificate" onclick="openLightbox(this.src)"></div><figcaption>Certificate of participation</figcaption></figure>
+      <div class="g-cell wide"><video src="media/DDVideo.mp4" controls playsinline preload="metadata"></video><div class="g-label">Robot Demonstration</div></div>
+      <div class="g-cell"><img src="media/DD2.jpeg" alt="Basketball bot" onclick="openLightbox(this.src)"><div class="g-label">Basketball Bot</div></div>
+      <div class="g-cell"><img src="media/DD3.jpeg" alt="Robot at IIT Delhi" onclick="openLightbox(this.src)"><div class="g-label">Robot · IIT Delhi</div></div>
+      <div class="g-cell"><img src="media/DD5.jpeg" alt="Custom PCB" onclick="openLightbox(this.src)"><div class="g-label">Custom Electronics · PCB</div></div>
+      <div class="g-cell"><img src="media/DD4.jpeg" alt="Team" onclick="openLightbox(this.src)"><div class="g-label">Team</div></div>
+      <div class="g-cell"><img src="media/DD%20Certificate.jpeg" alt="Certificate" onclick="openLightbox(this.src)"><div class="g-label">Certificate of Participation</div></div>
     </div>
 
+    <!-- 3D PCB VIEWER — BOT1_2025 -->
     <div class="viewer">
-      <h3>BOT1_2025 in 3D</h3>
+      <div class="section-sub-title">// Interactive 3D PCB — BOT1_2025</div>
       <div class="viewer-box">
-        <iframe src="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=C5D57278-193F-4036-976A-FECB3AEF80FF&activeView=3D" title="BOT1_2025 Altium 365 Viewer" loading="lazy" allowfullscreen="true" scrolling="no"></iframe>
+        <iframe
+          src="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=C5D57278-193F-4036-976A-FECB3AEF80FF&activeView=3D"
+          title="BOT1_2025 — Altium 365 Viewer"
+          loading="lazy"
+          allowfullscreen="true"
+          scrolling="no"
+          style="width:100%;height:100%;border:none;overflow:hidden;"></iframe>
       </div>
       <div class="viewer-bar">
-        <span>Drag to rotate, scroll to zoom</span>
-        <a target="_blank" href="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=C5D57278-193F-4036-976A-FECB3AEF80FF&activeView=3D">Open full screen</a>
+        <div class="viewer-note">// Drag to rotate · scroll to zoom</div>
+        <a class="btn-outline" target="_blank" href="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=C5D57278-193F-4036-976A-FECB3AEF80FF&activeView=3D">Open Full Screen ↗</a>
       </div>
     </div>
 
-    <div class="cols">
+    <div class="detail-cols">
       <div>
-        <h3>My role: electronics and embedded</h3>
-        <ul>
+        <div class="section-sub-title">// My Role — Electronics &amp; Embedded</div>
+        <ul class="role-list">
           <li>Implemented <strong>Field-Oriented Control (FOC)</strong> on VESC ESCs driven by a Teensy MCU</li>
           <li>Contributed to the <strong>custom PCB</strong> integrating controller, motor interfaces and support electronics</li>
           <li>Developed and debugged the <strong>motor-control layer</strong> for reliable repeated runs on the competition floor</li>
         </ul>
       </div>
       <div>
-        <h3>Stack</h3>
-        <p class="stack">Teensy, VESC, FOC, BLDC, embedded C/C++, PCB design</p>
+        <div class="section-sub-title">// Stack</div>
+        <div class="tags">
+          <span class="ptag">Teensy</span><span class="ptag">VESC</span><span class="ptag">FOC</span>
+          <span class="ptag">BLDC</span><span class="ptag">Embedded C/C++</span><span class="ptag">PCB Design</span>
+        </div>
       </div>
     </div>
 
-    <div class="next"><a href="#eyrc">Previous: MazeSolver Bot</a><a href="#pcb">Next: Actuator Board</a></div>
+    <div class="next-bar"><a href="#eyrc">← Previous: MazeSolver Bot</a><a href="#pcb">Next: Actuator Board →</a></div>
   </div>
 </div>
 
-<!-- PCB -->
-<div class="detail" id="p-pcb">
-  <div class="wrap">
-    
+<!-- ═══════════════════════ DETAIL: PCB ═══════════════════════ -->
+<div class="view detail" id="p-pcb">
+  <div class="container">
+    <a href="#work" class="back-link">← All Projects</a>
     <div class="detail-head">
-      <p class="d-cat">4-layer PCB, DD Robocon 2026, IIT Delhi</p>
-      <h2 class="d-title">Actuator + Interface Board</h2>
-      <p class="d-sub">Modular robot electronics</p>
-      <p class="d-sum">My first 4-layer PCB, working on first bring-up. A fixed Actuator Board plus a detachable, shield-style Interface Board, so the controller can be swapped without touching the power layer.</p>
-      <p class="badge">Contributed to the team’s AIR 5 finish at DD Robocon 2026, IIT Delhi</p>
+      <div class="detail-cat">// 4-Layer PCB · DD Robocon 2026 · IIT Delhi</div>
+      <h2 class="detail-title">Actuator + Interface Board</h2>
+      <div class="detail-sub">Modular Robot Electronics</div>
+      <p class="detail-summary">My first 4-layer PCB, working on first bring-up. A fixed Actuator Board plus a detachable, shield-style Interface Board, so the controller can be swapped without touching the power layer.</p>
+      <div class="badge">★ Contributed to the team's AIR 5 finish — DD Robocon 2026, IIT Delhi</div>
     </div>
 
+    <!-- 3D PCB VIEWER — Actuator Board -->
     <div class="viewer">
-      <h3>Actuator board in 3D</h3>
+      <div class="section-sub-title">// Interactive 3D PCB — Actuator Board</div>
       <div class="viewer-box">
-        <iframe src="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=639CF68F-434B-4A57-AD92-EFE6E271D2AF&activeView=3D" title="Actuator Board Altium 365 Viewer" loading="lazy" allowfullscreen="true" scrolling="no"></iframe>
+        <iframe
+          src="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=639CF68F-434B-4A57-AD92-EFE6E271D2AF&activeView=3D"
+          title="Actuator Board — Altium 365 Viewer"
+          loading="lazy"
+          allowfullscreen="true"
+          scrolling="no"
+          style="width:100%;height:100%;border:none;overflow:hidden;"></iframe>
       </div>
       <div class="viewer-bar">
-        <span>Drag to rotate, scroll to zoom</span>
-        <a target="_blank" href="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=639CF68F-434B-4A57-AD92-EFE6E271D2AF&activeView=3D">Open full screen</a>
+        <div class="viewer-note">// Drag to rotate · scroll to zoom</div>
+        <a class="btn-outline" target="_blank" href="https://personal-viewer.365.altium.com/client/index.html?feature=embed&source=639CF68F-434B-4A57-AD92-EFE6E271D2AF&activeView=3D">Open Full Screen ↗</a>
       </div>
     </div>
 
     <div class="gallery">
-      <figure class="big"><div class="m"><img src="media/PCB3.jpeg" alt="Assembled Actuator PCB" onclick="openLightbox(this.src)"></div><figcaption>Assembled board</figcaption></figure>
-      <figure><div class="m"><img src="media/PCB4.jpeg" alt="Bare PCB" onclick="openLightbox(this.src)"></div><figcaption>Actuator board, bare PCB</figcaption></figure>
-      <figure><div class="m"><img src="media/PCB2.jpeg" alt="Interface board stacked" onclick="openLightbox(this.src)"></div><figcaption>Interface board stacked</figcaption></figure>
-      <figure><div class="m"><img src="media/PCB6.jpeg" alt="First power-on" onclick="openLightbox(this.src)"></div><figcaption>First power-on</figcaption></figure>
-      <figure><div class="m"><img src="media/PCB1.jpeg" alt="Close-up" onclick="openLightbox(this.src)"></div><figcaption>Close-up</figcaption></figure>
-      <figure class="full"><div class="m"><img src="media/PCB5.jpeg" alt="Back side" onclick="openLightbox(this.src)"></div><figcaption>Back side</figcaption></figure>
+      <div class="g-cell"><img src="media/PCB3.jpeg" alt="Assembled Actuator PCB" onclick="openLightbox(this.src)"><div class="g-label">Assembled Board</div></div>
+      <div class="g-cell"><img src="media/PCB4.jpeg" alt="Bare PCB" onclick="openLightbox(this.src)"><div class="g-label">Actuator Board — Bare PCB</div></div>
+      <div class="g-cell"><img src="media/PCB2.jpeg" alt="Interface board stacked" onclick="openLightbox(this.src)"><div class="g-label">Interface Board Stacked</div></div>
+      <div class="g-cell"><img src="media/PCB6.jpeg" alt="First power-on" onclick="openLightbox(this.src)"><div class="g-label">First Power-On</div></div>
+      <div class="g-cell"><img src="media/PCB1.jpeg" alt="Close-up" onclick="openLightbox(this.src)"><div class="g-label">Close-Up</div></div>
+      <div class="g-cell"><img src="media/PCB5.jpeg" alt="Back side" onclick="openLightbox(this.src)"><div class="g-label">Back Side</div></div>
     </div>
 
-    <div class="cols">
+    <div class="detail-cols">
       <div>
-        <h3>Design highlights</h3>
-        <ul>
-          <li>Designed the <strong>4-layer PCB end-to-end in Altium</strong>: schematic, layout and manufacturing files</li>
+        <div class="section-sub-title">// Design Highlights</div>
+        <ul class="role-list">
+          <li>Designed the <strong>4-layer PCB end-to-end in Altium</strong> — schematic, layout, manufacturing files</li>
           <li>Architected a <strong>modular two-board system</strong> with a swappable MCU interface</li>
           <li>Routed <strong>10 motor drivers, servo interfaces and pneumatic relay control</strong> with on-board power regulation</li>
           <li><strong>Hand-soldered every SMD part</strong> in-house</li>
         </ul>
       </div>
       <div>
-        <h3>Stack</h3>
-        <p class="stack">Altium, 4-layer PCB, motor drivers, servo and pneumatic control, power regulation, SMD soldering</p>
+        <div class="section-sub-title">// Stack</div>
+        <div class="tags">
+          <span class="ptag">Altium</span><span class="ptag">4-Layer PCB</span><span class="ptag">Motor Drivers</span>
+          <span class="ptag">Servo · Pneumatic</span><span class="ptag">Power Regulation</span><span class="ptag">SMD Soldering</span>
+        </div>
       </div>
     </div>
 
-    <div class="next"><a href="#robocon">Previous: DD Robocon 2025</a><a href="#work">All projects</a></div>
+    <div class="next-bar"><a href="#robocon">← Previous: DD Robocon 2025</a><a href="#work">All Projects →</a></div>
   </div>
 </div>
 
-<footer>Vineet Sharma. Electronics engineer: FPGA, embedded robotics, defence tech.</footer>
+<!-- FOOTER -->
+<footer>
+  <div class="footer-name">Vineet Sharma</div>
+  <div class="footer-sub">Electronics Engineer · FPGA/HDL Systems · Embedded Robotics · Defence Tech</div>
+</footer>
 
 <script>
-/* Hero photo: tries common extensions if the first one 404s */
-const HERO_EXTS=['jpeg','jpg','png','webp','JPG','JPEG','PNG'];let heroIdx=0;
-function heroFallback(img){heroIdx++;if(heroIdx<HERO_EXTS.length){img.src='media/ZPortFolioPIk.'+HERO_EXTS[heroIdx]}else{img.onerror=null}}
-function openLightbox(src){document.getElementById('lightbox-img').src=src;document.getElementById('lightbox').classList.add('active')}
-function closeLightbox(){document.getElementById('lightbox').classList.remove('active')}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
-/* Router: #ugv / #eyrc / #robocon / #pcb open a project; anything else shows home */
-const PROJECTS=['ugv','eyrc','robocon','pcb'];
-function route(){
-  const h=decodeURIComponent(location.hash.slice(1));
-  document.querySelectorAll('.detail').forEach(d=>{d.classList.remove('active');d.querySelectorAll('video').forEach(v=>v.pause())});
-  if(PROJECTS.includes(h)){
-    document.body.classList.add('in-detail');
-    document.getElementById('p-'+h).classList.add('active');
-    window.scrollTo({top:0,behavior:'instant'});
-  }else{
-    document.body.classList.remove('in-detail');
-    const el=h&&h!=='top'?document.getElementById(h):null;
-    if(el){requestAnimationFrame(()=>el.scrollIntoView({behavior:'smooth',block:'start'}))}
-    else{window.scrollTo({top:0,behavior:'instant'})}
+  /* Hero photo: tries common extensions if the first one 404s */
+  const HERO_EXTS = ['jpeg', 'jpg', 'png', 'webp', 'JPG', 'JPEG', 'PNG'];
+  let heroIdx = 0;
+  function heroFallback(img) {
+    heroIdx++;
+    if (heroIdx < HERO_EXTS.length) {
+      img.src = 'media/ZPortFolioPIk.' + HERO_EXTS[heroIdx];
+    } else {
+      img.onerror = null;
+    }
   }
-}
-window.addEventListener('hashchange',route);
-window.addEventListener('DOMContentLoaded',route);
+
+  /* Lightbox */
+  function openLightbox(src) {
+    document.getElementById('lightbox-img').src = src;
+    document.getElementById('lightbox').classList.add('active');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+  /* Router: #ugv / #eyrc / #robocon / #pcb open a project; anything else shows home */
+  const PROJECTS = ['ugv', 'eyrc', 'robocon', 'pcb'];
+
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    document.querySelectorAll('.detail').forEach(d => {
+      d.classList.remove('active');
+      d.querySelectorAll('video').forEach(v => v.pause());
+    });
+
+    if (PROJECTS.includes(h)) {
+      document.body.classList.add('in-detail');
+      document.getElementById('p-' + h).classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      document.body.classList.remove('in-detail');
+      const el = h && h !== 'top' ? document.getElementById(h) : null;
+      if (el) {
+        requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+  }
+  window.addEventListener('hashchange', route);
+  window.addEventListener('DOMContentLoaded', route);
 </script>
 </body>
 </html>
